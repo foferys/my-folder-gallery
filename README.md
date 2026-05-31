@@ -5,201 +5,201 @@
 ![License](https://img.shields.io/badge/license-GPL--2.0%2B-green)
 ![Status](https://img.shields.io/badge/status-active-success)
 
-> Plugin WordPress per creare una gallery portfolio ordinata per progetti: i media vengono letti automaticamente dalle immagini e dai video presenti nelle cartelle dedicate, mentre il titolo viene preso dal progetto WordPress collegato.
+> WordPress plugin for building a project-based portfolio gallery: media files are read automatically from dedicated image and video folders, while each frontend title comes from the linked WordPress project.
 
 ---
 
-## Indice
+## Table of Contents
 
-- [Descrizione](#descrizione)
-- [Funzionalita](#funzionalita)
-- [Requisiti](#requisiti)
-- [Installazione](#installazione)
-- [Configurazione](#configurazione)
-- [Utilizzo](#utilizzo)
+- [Description](#description)
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Usage](#usage)
 - [Shortcode](#shortcode)
-- [Hooks e Filters](#hooks-e-filters)
-- [Struttura del progetto](#struttura-del-progetto)
-- [Sviluppo locale](#sviluppo-locale)
+- [Hooks and Filters](#hooks-and-filters)
+- [Project Structure](#project-structure)
+- [Local Development](#local-development)
 - [Testing](#testing)
-- [Screenshot](#screenshot)
+- [Screenshots](#screenshots)
 - [Roadmap](#roadmap)
-- [Contribuire](#contribuire)
+- [Contributing](#contributing)
 - [Changelog](#changelog)
-- [Licenza](#licenza)
-- [Autore](#autore)
+- [License](#license)
+- [Author](#author)
 
 ---
 
-## Descrizione
+## Description
 
-**My Folder Gallery** e un plugin per WordPress pensato per gestire lavori, progetti e portfolio visuali direttamente dal pannello admin.
+**My Folder Gallery** is a WordPress plugin designed to manage works, projects, and visual portfolios directly from the admin dashboard.
 
-La parte centrale del plugin e la lettura automatica dei media dalle cartelle progetto: ogni gallery viene costruita a partire dai file realmente presenti nella directory dedicata, senza dover duplicare manualmente liste di immagini o configurazioni pesanti. Il titolo mostrato nel frontend viene invece preso dal titolo del progetto WordPress, che viene usato anche per generare la cartella del lavoro al primo salvataggio.
+The core idea of the plugin is automatic media loading from project folders: each gallery is built from the files that actually exist inside its dedicated directory, without manually duplicating image lists or storing heavy gallery configurations. The title displayed on the frontend is taken from the WordPress project title, which is also used to generate the project folder on first save.
 
-Questo approccio mantiene il codice piu leggero, riduce la quantita di dati da gestire nel database e rende il plugin piu semplice e veloce rispetto a soluzioni che salvano l'intera struttura della gallery in opzioni o campi complessi.
+This approach keeps the code lighter, reduces the amount of data stored in the database, and makes the plugin simpler and faster than solutions that save the whole gallery structure in options or complex custom fields.
 
-Il plugin permette di:
+The plugin lets you:
 
-- creare progetti tramite un custom post type dedicato;
-- leggere automaticamente immagini e video dalla cartella specifica di ogni progetto;
-- usare il titolo del progetto WordPress come titolo frontend del lavoro;
-- caricare nuovi media direttamente dal pannello admin;
-- scegliere una cover per ogni progetto;
-- ordinare i file con drag and drop;
-- mostrare la gallery nel frontend tramite shortcode;
-- aprire ogni progetto in una modale fullscreen con navigazione tra media;
-- personalizzare titolo gallery, colore accent e bordi delle card.
+- create projects through a dedicated custom post type;
+- automatically read images and videos from each project folder;
+- use the WordPress project title as the frontend work title;
+- upload new media directly from the admin dashboard;
+- choose a cover for each project;
+- reorder files with drag and drop;
+- display the gallery on the frontend with a shortcode;
+- open each project in a fullscreen modal with media navigation;
+- customize the gallery title, accent color, and card corners.
 
-I file vengono salvati sotto la cartella `uploads`, in una sottocartella base configurabile. Ogni progetto usa una propria directory generata a partire dal titolo del lavoro.
-
----
-
-## Funzionalita
-
-- Custom post type `Folder Gallery`
-- Upload multiplo di file per progetto
-- Supporto immagini JPG, PNG, GIF e video MP4
-- Cartelle progetto dedicate dentro `wp-content/uploads`
-- Scelta della cover del progetto
-- Ordinamento manuale dei media via drag and drop
-- Eliminazione selettiva dei file caricati
-- Descrizione progetto mostrata nella modale frontend
-- Shortcode frontend con titolo personalizzabile
-- Modale fullscreen per immagini e video
-- Navigazione con frecce, pallini e tastiera
-- Impostazioni admin per cartella base, titolo, colore accent e bordi
-- Copia rapida dello shortcode dalla pagina impostazioni
-- Sicurezza tramite capability check, nonce, escaping e sanitizzazione
+Files are stored under the WordPress `uploads` directory, inside a configurable base subfolder. Each project uses its own directory generated from the work title.
 
 ---
 
-## Requisiti
+## Features
 
-| Tecnologia | Versione minima |
+- `Folder Gallery` custom post type
+- Multiple file upload per project
+- JPG, PNG, GIF, and MP4 support
+- Dedicated project folders inside `wp-content/uploads`
+- Project cover selection
+- Manual media ordering with drag and drop
+- Selective deletion of uploaded files
+- Project description shown in the frontend modal
+- Frontend shortcode with customizable title
+- Fullscreen modal for images and videos
+- Navigation with arrows, dots, and keyboard controls
+- Admin settings for base folder, title, accent color, and card corners
+- Quick shortcode copy from the settings page
+- Security through capability checks, nonces, escaping, and sanitization
+
+---
+
+## Requirements
+
+| Technology | Minimum version |
 |---|---|
 | WordPress | 6.0+ |
 | PHP | 8.0+ |
 | MySQL | 5.7+ |
-| WooCommerce | Non richiesto |
-| Composer | Non richiesto |
-| Node.js | Non richiesto |
+| WooCommerce | Not required |
+| Composer | Not required |
+| Node.js | Not required |
 
 ---
 
-## Installazione
+## Installation
 
-### Installazione manuale
+### Manual installation
 
-1. Scarica o copia la cartella del plugin.
-2. Carica la cartella in:
+1. Download or copy the plugin folder.
+2. Upload the folder to:
 
 ```bash
 wp-content/plugins/my-folder-gallery
 ```
 
-3. Accedi al pannello WordPress.
-4. Vai in **Plugin**.
-5. Attiva **my-folder-gallery**.
+3. Log in to the WordPress admin dashboard.
+4. Go to **Plugins**.
+5. Activate **my-folder-gallery**.
 
-### Installazione in ambiente locale XAMPP
+### Local XAMPP installation
 
-Nel progetto attuale il plugin si trova in:
+In the current project, the plugin is located at:
 
 ```bash
 /.../project-name/wp-content/plugins/my-folder-gallery
 ```
 
-Dopo l'attivazione, WordPress aggiunge la voce **Folder Gallery** al menu admin.
+After activation, WordPress adds the **Folder Gallery** item to the admin menu.
 
 ---
 
-## Configurazione
+## Configuration
 
-Vai in:
+Go to:
 
 ```text
-Folder Gallery > Impostazioni
+Folder Gallery > Settings
 ```
 
-Da questa pagina puoi configurare:
+From this page you can configure:
 
-| Opzione | Descrizione | Default |
+| Option | Description | Default |
 |---|---|---|
-| Cartella base in uploads | Directory principale in cui salvare le cartelle progetto | `sportime-lavori` |
-| Titolo gallery | Titolo mostrato sopra la gallery frontend | `SELECTED WORKS` |
-| Colore pulsanti e accenti | Colore usato per frecce, pallini e dettagli della modale | `#fbed51` |
-| Bordi progetti | Forma delle card progetto | `square` |
+| Base folder in uploads | Main directory used to store project folders | `sportime-lavori` |
+| Gallery title | Title displayed above the frontend gallery | `SELECTED WORKS` |
+| Button and accent color | Color used for arrows, dots, and modal details | `#fbed51` |
+| Project corners | Shape of project cards | `square` |
 
-La cartella base viene creata automaticamente dentro la directory uploads di WordPress.
+The base folder is created automatically inside the WordPress uploads directory.
 
 ---
 
-## Utilizzo
+## Usage
 
-### Creare un progetto
+### Create a project
 
-1. Vai in **Folder Gallery > Aggiungi nuovo progetto**.
-2. Inserisci il titolo del progetto.
-3. Salva una prima volta il progetto per generare la cartella dedicata.
-4. Carica immagini o video dal box **Media progetto**.
-5. Aggiungi una descrizione, se necessaria.
-6. Scegli una cover.
-7. Trascina i file per modificare l'ordine.
-8. Pubblica o aggiorna il progetto.
+1. Go to **Folder Gallery > Add New Project**.
+2. Enter the project title.
+3. Save the project once to generate its dedicated folder.
+4. Upload images or videos from the **Project Media** box.
+5. Add a description, if needed.
+6. Choose a cover.
+7. Drag files to change their order.
+8. Publish or update the project.
 
-### Gestione file
+### File management
 
-Ogni progetto salva i propri media in:
-
-```bash
-wp-content/uploads/{cartella-base}/{cartella-progetto}
-```
-
-Esempio:
+Each project stores its media in:
 
 ```bash
-wp-content/uploads/sportime-lavori/nome-progetto
+wp-content/uploads/{base-folder}/{project-folder}
 ```
 
-Se un progetto viene spostato nel cestino o eliminato, il plugin rimuove anche la cartella e gli allegati collegati.
+Example:
+
+```bash
+wp-content/uploads/sportime-lavori/project-name
+```
+
+When a project is moved to trash or deleted, the plugin also removes the related folder and linked attachments.
 
 ---
 
 ## Shortcode
 
-Per mostrare la gallery in una pagina o in un articolo:
+To display the gallery in a page or post:
 
 ```text
 [my_folder-gallery]
 ```
 
-Il plugin supporta anche la variante con trattino lungo:
+The plugin also supports the long-dash variant:
 
 ```text
 [my_folder–gallery]
 ```
 
-### Attributi disponibili
+### Available attributes
 
-| Attributo | Descrizione | Default |
+| Attribute | Description | Default |
 |---|---|---|
-| `title` | Sovrascrive il titolo configurato nelle impostazioni | Titolo globale |
-| `limit` | Limita il numero di progetti mostrati | `-1` |
+| `title` | Overrides the title configured in the settings | Global title |
+| `limit` | Limits the number of projects displayed | `-1` |
 
-Esempio con titolo personalizzato:
+Example with a custom title:
 
 ```text
 [my_folder-gallery title="Selected projects"]
 ```
 
-Esempio senza titolo:
+Example without a title:
 
 ```text
 [my_folder-gallery title=""]
 ```
 
-Esempio con limite:
+Example with a limit:
 
 ```text
 [my_folder-gallery limit="6"]
@@ -207,36 +207,36 @@ Esempio con limite:
 
 ---
 
-## Hooks e Filters
+## Hooks and Filters
 
-Il plugin usa hook WordPress standard per registrare post type, impostazioni, shortcode, asset e salvataggio dei media.
+The plugin uses standard WordPress hooks to register the post type, settings, shortcode, assets, and media saving logic.
 
-### Action principali
+### Main actions
 
-| Hook | Funzione |
+| Hook | Function |
 |---|---|
-| `init` | Registra il custom post type |
-| `admin_menu` | Aggiunge la pagina impostazioni |
-| `admin_init` | Registra le opzioni plugin |
-| `add_meta_boxes` | Aggiunge il box media al progetto |
-| `save_post_pwg_work` | Salva cartella, descrizione, upload, ordine e cover |
-| `wp_enqueue_scripts` | Carica gli asset frontend |
-| `admin_enqueue_scripts` | Carica gli asset admin |
-| `trashed_post` | Rimuove i file quando un progetto viene cestinato |
-| `before_delete_post` | Rimuove file e allegati quando un progetto viene eliminato |
+| `init` | Registers the custom post type |
+| `admin_menu` | Adds the settings page |
+| `admin_init` | Registers plugin options |
+| `add_meta_boxes` | Adds the media box to the project editor |
+| `save_post_pwg_work` | Saves folder, description, uploads, order, and cover |
+| `wp_enqueue_scripts` | Loads frontend assets |
+| `admin_enqueue_scripts` | Loads admin assets |
+| `trashed_post` | Removes files when a project is moved to trash |
+| `before_delete_post` | Removes files and attachments when a project is deleted |
 
-### Shortcode registrati
+### Registered shortcodes
 
-| Shortcode | Funzione |
+| Shortcode | Function |
 |---|---|
-| `[my_folder-gallery]` | Renderizza la gallery frontend |
-| `[my_folder–gallery]` | Variante compatibile con trattino lungo |
+| `[my_folder-gallery]` | Renders the frontend gallery |
+| `[my_folder–gallery]` | Long-dash compatible variant |
 
-Al momento non sono presenti filter pubblici pensati per estensioni esterne.
+There are currently no public filters designed for external extensions.
 
 ---
 
-## Struttura del progetto
+## Project Structure
 
 ```text
 my-folder-gallery/
@@ -249,29 +249,29 @@ my-folder-gallery/
 └── README.md
 ```
 
-### File principali
+### Main files
 
-| File | Descrizione |
+| File | Description |
 |---|---|
-| `my-folder-gallery.php` | File principale del plugin: post type, impostazioni, upload, shortcode e rendering frontend |
-| `assets/admin.css` | Stili per box media e pagina impostazioni |
-| `assets/admin.js` | Ordinamento drag and drop, selezione eliminazione e copia shortcode |
-| `assets/frontend.css` | Stili gallery, card e modale frontend |
-| `assets/frontend.js` | Logica frontend per apertura modale e navigazione media |
+| `my-folder-gallery.php` | Main plugin file: post type, settings, uploads, shortcode, and frontend rendering |
+| `assets/admin.css` | Styles for the media box and settings page |
+| `assets/admin.js` | Drag-and-drop ordering, delete selection, and shortcode copy logic |
+| `assets/frontend.css` | Styles for the gallery, cards, and frontend modal |
+| `assets/frontend.js` | Frontend logic for opening the modal and navigating media |
 
 ---
 
-## Sviluppo locale
+## Local Development
 
-Il plugin non richiede build step, Composer o Node.js.
+The plugin does not require a build step, Composer, or Node.js.
 
-Durante lo sviluppo locale:
+During local development:
 
-1. Modifica i file PHP, CSS o JS.
-2. Ricarica WordPress.
-3. Se necessario, disattiva e riattiva il plugin per rigenerare rewrite rules.
+1. Edit the PHP, CSS, or JS files.
+2. Reload WordPress.
+3. If needed, deactivate and reactivate the plugin to regenerate rewrite rules.
 
-Per verificare rapidamente la sintassi PHP:
+To quickly check PHP syntax:
 
 ```bash
 php -l my-folder-gallery.php
@@ -281,58 +281,73 @@ php -l my-folder-gallery.php
 
 ## Testing
 
-Non e ancora presente una suite automatizzata.
+There is no automated test suite yet.
 
-Checklist manuale consigliata:
+Recommended manual checklist:
 
-- attivare il plugin senza errori;
-- creare un nuovo progetto;
-- caricare immagini JPG/PNG/GIF;
-- caricare un video MP4;
-- salvare descrizione progetto;
-- scegliere una cover;
-- riordinare i media;
-- eliminare uno o piu file;
-- inserire lo shortcode in una pagina;
-- verificare apertura modale, frecce, pallini e tasto Esc;
-- verificare layout desktop e mobile;
-- cestinare/eliminare un progetto e controllare la rimozione dei file.
+- activate the plugin without errors;
+- create a new project;
+- upload JPG/PNG/GIF images;
+- upload an MP4 video;
+- save a project description;
+- choose a cover;
+- reorder media files;
+- delete one or more files;
+- insert the shortcode in a page;
+- verify modal opening, arrows, dots, and the Esc key;
+- verify desktop and mobile layout;
+- trash/delete a project and check that files are removed.
 
 ---
 
-## Screenshot
+## Screenshots
 
-Sezione da completare con immagini reali del plugin:
-
-1. Lista progetti in admin.
-2. Box media del singolo progetto.
-3. Pagina impostazioni.
-4. Gallery frontend.
-5. Modale fullscreen.
+<table>
+  <tr>
+    <td width="50%">
+      <strong>Admin project list</strong><br>
+      <img src="screenshots/admin-project-list.png" alt="Folder Gallery admin project list" width="100%">
+    </td>
+    <td width="50%">
+      <strong>Settings page</strong><br>
+      <img src="screenshots/settings-page.png" alt="Folder Gallery settings page" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <strong>Frontend gallery</strong><br>
+      <img src="screenshots/frontend-gallery.png" alt="Frontend gallery preview" width="100%">
+    </td>
+    <td width="50%">
+      <strong>Fullscreen modal</strong><br>
+      <img src="screenshots/full-screen-modal.png" alt="Fullscreen media modal" width="100%">
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Roadmap
 
-- Aggiungere filtri pubblici per personalizzare query, formati file e markup.
-- Aggiungere supporto traduzioni con file `.pot`.
-- Aggiungere una suite di test automatizzati.
-- Aggiungere opzioni shortcode per ordinamento e colonne.
-- Aggiungere selezione immagine da Media Library oltre all'upload diretto.
-- Migliorare accessibilita della modale con focus trap completo.
-- Aggiungere documentazione per sviluppatori.
+- Add public filters to customize queries, file formats, and markup.
+- Add translation support with a `.pot` file.
+- Add an automated test suite.
+- Add shortcode options for ordering and columns.
+- Add Media Library selection in addition to direct upload.
+- Improve modal accessibility with a full focus trap.
+- Add developer documentation.
 
 ---
 
-## Contribuire
+## Contributing
 
-Per contribuire:
+To contribute:
 
-1. Crea un branch dedicato.
-2. Mantieni le modifiche il piu possibile isolate.
-3. Verifica la sintassi PHP.
-4. Testa manualmente upload, shortcode e frontend.
-5. Documenta eventuali nuove opzioni o shortcode.
+1. Create a dedicated branch.
+2. Keep changes as isolated as possible.
+3. Check PHP syntax.
+4. Manually test uploads, shortcode output, and frontend behavior.
+5. Document any new options or shortcodes.
 
 ---
 
@@ -340,19 +355,19 @@ Per contribuire:
 
 ### 0.2.9
 
-- Aggiunte impostazioni per titolo gallery, colore accent e bordi progetto.
-- Aggiunto shortcode frontend per gallery portfolio.
-- Aggiunta gestione upload in cartelle progetto.
-- Aggiunta modale frontend con navigazione media.
+- Added settings for gallery title, accent color, and project corners.
+- Added frontend shortcode for the portfolio gallery.
+- Added upload handling in project folders.
+- Added frontend modal with media navigation.
 
 ---
 
-## Licenza
+## License
 
 GPL-2.0-or-later.
 
 ---
 
-## Autore
+## Author
 
-Creato da [**Foferys**](https://github.com/foferys) e disponibile per fork con attribuzione.
+Created by [**Foferys**](https://github.com/foferys) and available for forks with attribution.
