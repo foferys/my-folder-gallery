@@ -1,4 +1,6 @@
 (function ($) {
+  const i18n = window.pwgAdminI18n || {};
+
   const updateOrder = () => {
     const order = [];
 
@@ -21,7 +23,7 @@
         try {
           await navigator.clipboard.writeText(shortcode);
           if (feedback) {
-            feedback.textContent = 'Copiato';
+            feedback.textContent = i18n.copied || 'Copiato';
           }
         } catch (error) {
           const range = document.createRange();
@@ -34,7 +36,7 @@
           }
 
           if (feedback) {
-            feedback.textContent = 'Selezionato';
+            feedback.textContent = i18n.selected || 'Selezionato';
           }
         }
       });

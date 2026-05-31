@@ -9,6 +9,7 @@
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: my-folder-gallery
+ * Domain Path: /languages
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -28,6 +29,11 @@ define( 'PWG_SHORTCODE', 'my_folder-gallery' );
 define( 'PWG_SHORTCODE_PRETTY', 'my_folder–gallery' );
 
 register_activation_hook( __FILE__, 'pwg_activate' );
+
+add_action( 'plugins_loaded', 'pwg_load_textdomain' );
+function pwg_load_textdomain(): void {
+	load_plugin_textdomain( 'my-folder-gallery', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+}
 
 function pwg_activate(): void {
 	pwg_ensure_base_dir();
@@ -266,7 +272,7 @@ function pwg_sanitize_gallery_title( string $value ): string {
 }
 
 function pwg_get_gallery_title(): string {
-	return pwg_sanitize_gallery_title( (string) get_option( PWG_OPTION_GALLERY_TITLE, 'SELECTED WORKS' ) );
+	return pwg_sanitize_gallery_title( (string) get_option( PWG_OPTION_GALLERY_TITLE, __( 'SELECTED WORKS', 'my-folder-gallery' ) ) );
 }
 
 function pwg_get_project_title( int $post_id ): string {
@@ -583,6 +589,15 @@ function pwg_enqueue_admin_assets( string $hook_suffix ): void {
 		array( 'jquery', 'jquery-ui-sortable' ),
 		PWG_VERSION,
 		true
+	);
+
+	wp_localize_script(
+		'pwg-admin',
+		'pwgAdminI18n',
+		array(
+			'copied'   => __( 'Copiato', 'my-folder-gallery' ),
+			'selected' => __( 'Selezionato', 'my-folder-gallery' ),
+		)
 	);
 }
 
@@ -924,7 +939,7 @@ function pwg_render_shortcode( array $atts = array() ): string {
 				$random_size = wp_rand( 240, 450 );
 				$box_width   = false !== stripos( $cover['url'], 'Locatelli' ) ? '200px' : $random_size . 'px';
 				?>
-				<article class="imgbox works-card pwg-card" style="width: <?php echo esc_attr( $box_width ); ?>;" role="button" tabindex="0" data-work-index="<?php echo esc_attr( $index ); ?>" aria-label="<?php echo esc_attr( 'Apri lavoro ' . $work['title'] ); ?>">
+				<article class="imgbox works-card pwg-card" style="width: <?php echo esc_attr( $box_width ); ?>;" role="button" tabindex="0" data-work-index="<?php echo esc_attr( $index ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Apri lavoro %s', 'my-folder-gallery' ), $work['title'] ) ); ?>">
 					<?php if ( 'video' === $cover['type'] ) : ?>
 						<video class="works-card-media pwg-card-media" autoplay loop muted playsinline>
 							<source src="<?php echo esc_url( $cover['url'] ); ?>" type="video/mp4">
@@ -947,7 +962,7 @@ function pwg_render_shortcode( array $atts = array() ): string {
 				<div class="modal-content pwg-modal-content">
 					<div class="works-modal-topbar pwg-modal-topbar">
 						<div>
-							<p class="works-modal-kicker pwg-modal-counter">Selected work</p>
+							<p class="works-modal-kicker pwg-modal-counter"><?php echo esc_html__( 'Selected work', 'my-folder-gallery' ); ?></p>
 							<h2 class="works-modal-title pwg-modal-title"></h2>
 						</div>
 						<button type="button" class="works-modal-close pwg-modal-close" data-bs-dismiss="modal" aria-label="<?php echo esc_attr__( 'Chiudi', 'my-folder-gallery' ); ?>">
@@ -1031,6 +1046,14 @@ function pwg_enqueue_frontend_assets(): void {
 		array(),
 		PWG_VERSION,
 		true
+	);
+
+	wp_localize_script(
+		'pwg-frontend',
+		'pwgFrontendI18n',
+		array(
+			'openMedia' => __( 'Apri media %d', 'my-folder-gallery' ),
+		)
 	);
 }
 

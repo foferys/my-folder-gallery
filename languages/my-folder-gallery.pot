@@ -1,0 +1,244 @@
+# Copyright (C) 2026 Gianpiero Ferraro
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: My Folder Gallery 0.2.9\n"
+"Report-Msgid-Bugs-To: https://github.com/foferys/my-folder-gallery/issues\n"
+"POT-Creation-Date: 2026-05-31 00:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Codex\n"
+"X-Domain: my-folder-gallery\n"
+
+#. Plugin Name of the plugin
+#: my-folder-gallery.php
+msgid "My Folder Gallery"
+msgstr ""
+
+#. Description of the plugin
+#: my-folder-gallery.php
+msgid "Gestisce progetti portfolio con upload in cartelle dedicate e shortcode frontend."
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Folder Gallery"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Lavoro"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Aggiungi nuovo progetto"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Modifica progetto"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Nuovo progetto"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Vedi progetto"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Cerca lavori"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Nessun lavoro trovato"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Cover"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Imposta cover"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Impostazioni Folder Gallery"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Impostazioni"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Non hai i permessi per accedere a questa pagina."
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Cartella base in uploads"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Esempio: sportime-lavori. Ogni progetto avra una sottocartella dedicata."
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Titolo gallery"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Lascia vuoto per non mostrare nessun titolo"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Questo testo appare sopra la gallery. Lascia il campo vuoto se vuoi mostrare solo le immagini."
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Colore pulsanti e accenti"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Questo colore viene usato per frecce, pulsanti, pallini e accenti della modale gallery."
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Bordi progetti"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Quadrati"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Tondi"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Scegli la forma dei singoli progetti nella vista con tutti i lavori."
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Shortcode"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Inserisci questo shortcode nella pagina dove vuoi mostrare la gallery:"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Copia"
+msgstr ""
+
+#. translators: %s: shortcode
+#: my-folder-gallery.php
+msgid "Funziona anche se lo scrivi con il trattino lungo: %s."
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Il titolo viene preso dalle impostazioni qui sopra."
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Per cambiare titolo solo in una pagina puoi usare:"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Per nascondere il titolo solo in una pagina puoi usare:"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "SELECTED WORKS"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Media progetto"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Cartella progetto"
+msgstr ""
+
+#. translators: %s: folder path
+#: my-folder-gallery.php
+msgid "I file saranno salvati in: %s"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "La cartella viene generata automaticamente dal titolo del progetto al primo salvataggio."
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Descrizione nella modale"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Questo testo appare sotto foto e video quando si apre il progetto. Se lo lasci vuoto viene mostrato il titolo."
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Carica foto/video"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Formati ammessi: JPG, PNG, GIF, MP4."
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "File del progetto"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Seleziona tutti per eliminarli"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Elimina"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Trascina i file per cambiare ordine. I file selezionati su Elimina saranno rimossi quando salvi/aggiorni il progetto."
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Copiato"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Selezionato"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Apri lavoro %s"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Selected work"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Chiudi"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Media precedente"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Media successivo"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Navigazione media"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Apri media %d"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "Cartella"
+msgstr ""
+
+#: my-folder-gallery.php
+msgid "File"
+msgstr ""

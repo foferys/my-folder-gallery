@@ -1,4 +1,8 @@
 (() => {
+  const i18n = window.pwgFrontendI18n || {};
+
+  const sprintf = (template, value) => String(template || '').replace('%d', value);
+
   const ready = (callback) => {
     if (document.readyState === 'loading') {
       window.addEventListener('DOMContentLoaded', callback);
@@ -95,7 +99,7 @@
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = index === activeMediaIndex ? 'is-active' : '';
-        dot.setAttribute('aria-label', `Apri media ${index + 1}`);
+        dot.setAttribute('aria-label', sprintf(i18n.openMedia || 'Apri media %d', index + 1));
         dot.addEventListener('click', () => {
           activeMediaIndex = index;
           renderMedia();

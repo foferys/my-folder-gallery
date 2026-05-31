@@ -327,18 +327,6 @@ Recommended manual checklist:
 
 ---
 
-## Roadmap
-
-- Add public filters to customize queries, file formats, and markup.
-- Add translation support with a `.pot` file.
-- Add an automated test suite.
-- Add shortcode options for ordering and columns.
-- Add Media Library selection in addition to direct upload.
-- Improve modal accessibility with a full focus trap.
-- Add developer documentation.
-
----
-
 ## Contributing
 
 To contribute:
