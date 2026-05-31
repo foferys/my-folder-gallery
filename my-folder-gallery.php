@@ -1,9 +1,13 @@
 <?php
 /**
- * Plugin Name: my-folder-gallery
+ * Plugin Name: My Folder Gallery
+ * Plugin URI: https://github.com/foferys/my-folder-gallery
  * Description: Gestisce progetti portfolio con upload in cartelle dedicate e shortcode frontend.
  * Version: 0.2.9
- * Author: Sportime
+ * Author: Gianpiero Ferraro
+ * Author URI: https://github.com/foferys
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: my-folder-gallery
  */
 

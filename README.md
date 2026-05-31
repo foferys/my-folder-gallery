@@ -349,8 +349,7 @@ Per contribuire:
 
 ## Licenza
 
-Licenza personalizzata: Copyright (c) 2026 Gianpiero Ferraro.
-Fork e modifiche sono permessi a condizione che questa informazione rimanga inclusa nelle opere derivate.
+GPL-2.0-or-later.
 
 ---
 
