@@ -283,6 +283,7 @@ video.works-modal-media {
   z-index: 1;
 }
 
+
 .imgbox img,
 .imgbox video {
   height: 100%;
@@ -309,6 +310,7 @@ video.works-modal-media {
   text-align: justify;
   top: 50%;
   transform: translate(-50%, -50%);
+  transition: opacity 0.25s ease;
   width: 100%;
 }
 
@@ -327,13 +329,12 @@ video.works-modal-media {
 .imgbox:hover::before,
 .imgbox:focus-visible::before {
   background-color: rgba(0, 0, 0, 0.64);
-  content: "";
-  height: 100%;
-  left: 0;
-  position: absolute;
-  top: 0;
-  width: 100%;
-  z-index: 1;
+  opacity: 1;
+}
+
+.imgbox:hover::after,
+.imgbox:focus-visible::after {
+  background: #ffffff;
 }
 
 @media (max-width: 767px) {
@@ -405,5 +406,24 @@ video.works-modal-media {
   .imgbox {
     height: 460px !important;
     width: 100% !important;
+  }
+
+  .imgbox::before {
+    opacity: 0;
+  }
+
+  .imgbox::after {
+    display: none;
+  }
+
+  .imgbox .text-hover {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.72) 28%, rgba(0, 0, 0, 0.82));
+    bottom: 0;
+    left: 0;
+    opacity: 1;
+    padding: 56px 18px 18px;
+    top: auto;
+    transform: none;
+    z-index: 2;
   }
 }
