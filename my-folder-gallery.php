@@ -483,7 +483,7 @@ function pwg_render_project_meta_box( WP_Post $post ): void {
 		<p>
 			<label for="pwg_folder"><strong><?php echo esc_html__( 'Cartella progetto', 'my-folder-gallery' ); ?></strong></label>
 		</p>
-		<input type="text" id="pwg_folder" name="pwg_folder" class="regular-text" value="<?php echo esc_attr( $folder ); ?>">
+		<input type="text" id="pwg_folder" name="pwg_folder" class="regular-text" value="<?php echo esc_attr( $folder ); ?>" readonly>
 		<p class="description">
 			<?php
 			printf(
@@ -492,6 +492,9 @@ function pwg_render_project_meta_box( WP_Post $post ): void {
 				esc_html( $folder_path )
 			);
 			?>
+		</p>
+		<p class="description">
+			<?php echo esc_html__( 'La cartella viene generata automaticamente dal titolo del progetto al primo salvataggio.', 'my-folder-gallery' ); ?>
 		</p>
 
 		<hr>
@@ -593,8 +596,11 @@ function pwg_save_project_media( int $post_id, WP_Post $post ): void {
 		return;
 	}
 
-	$old_folder = pwg_sanitize_project_folder( (string) get_post_meta( $post_id, '_pwg_folder', true ), $post_id );
-	$folder     = isset( $_POST['pwg_folder'] ) ? pwg_sanitize_project_folder( sanitize_text_field( wp_unslash( $_POST['pwg_folder'] ) ), $post_id ) : pwg_sanitize_project_folder( '', $post_id );
+	$stored_folder = (string) get_post_meta( $post_id, '_pwg_folder', true );
+	$old_folder    = pwg_sanitize_project_folder( $stored_folder, $post_id );
+	$folder        = '' === trim( $stored_folder )
+		? pwg_sanitize_project_folder( '', $post_id )
+		: ( isset( $_POST['pwg_folder'] ) ? pwg_sanitize_project_folder( sanitize_text_field( wp_unslash( $_POST['pwg_folder'] ) ), $post_id ) : $old_folder );
 
 	pwg_maybe_rename_project_folder( $old_folder, $folder );
 	update_post_meta( $post_id, '_pwg_folder', $folder );
