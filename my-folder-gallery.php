@@ -3,7 +3,7 @@
  * Plugin Name: My Folder Gallery
  * Plugin URI: https://github.com/foferys/my-folder-gallery
  * Description: Gestisce progetti portfolio con upload in cartelle dedicate e shortcode frontend.
- * Version: 0.2.9
+ * Version: 0.3.0
  * Author: Gianpiero Ferraro
  * Author URI: https://github.com/foferys
  * License: GPL-2.0-or-later
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PWG_VERSION', '0.2.9' );
+define( 'PWG_VERSION', '0.3.0' );
 define( 'PWG_PLUGIN_FILE', __FILE__ );
 define( 'PWG_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PWG_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -73,12 +73,115 @@ add_action( 'admin_menu', 'pwg_register_settings_page' );
 function pwg_register_settings_page(): void {
 	add_submenu_page(
 		'edit.php?post_type=' . PWG_POST_TYPE,
+		__( 'Ordina progetti', 'my-folder-gallery' ),
+		__( 'Ordina progetti', 'my-folder-gallery' ),
+		'edit_posts',
+		'pwg-project-order',
+		'pwg_render_project_order_page'
+	);
+
+	add_submenu_page(
+		'edit.php?post_type=' . PWG_POST_TYPE,
 		__( 'Impostazioni Folder Gallery', 'my-folder-gallery' ),
 		__( 'Impostazioni', 'my-folder-gallery' ),
 		'manage_options',
 		'pwg-settings',
 		'pwg_render_settings_page'
 	);
+}
+
+function pwg_render_project_order_page(): void {
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		wp_die( esc_html__( 'Non hai i permessi per accedere a questa pagina.', 'my-folder-gallery' ) );
+	}
+
+	$projects = get_posts(
+		array(
+			'post_type'      => PWG_POST_TYPE,
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'posts_per_page' => -1,
+			'orderby'        => array(
+				'menu_order' => 'ASC',
+				'date'       => 'DESC',
+				'ID'         => 'DESC',
+			),
+		)
+	);
+	?>
+	<div class="wrap">
+		<h1><?php echo esc_html__( 'Ordina progetti', 'my-folder-gallery' ); ?></h1>
+		<p><?php echo esc_html__( 'Trascina i progetti nell\'ordine in cui vuoi mostrarli nella galleria, poi salva.', 'my-folder-gallery' ); ?></p>
+
+		<?php if ( isset( $_GET['pwg-order-updated'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['pwg-order-updated'] ) ) ) : ?>
+			<div class="notice notice-success is-dismissible">
+				<p><?php echo esc_html__( 'Ordine dei progetti aggiornato.', 'my-folder-gallery' ); ?></p>
+			</div>
+		<?php endif; ?>
+
+		<?php if ( $projects ) : ?>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="pwg_save_project_order">
+				<?php wp_nonce_field( 'pwg_save_project_order', 'pwg_project_order_nonce' ); ?>
+				<input type="hidden" name="pwg_project_order" id="pwg_project_order" value="<?php echo esc_attr( implode( ',', wp_list_pluck( $projects, 'ID' ) ) ); ?>">
+
+				<ul class="pwg-project-order-list" id="pwg-project-order-list">
+					<?php foreach ( $projects as $project ) : ?>
+						<li class="pwg-project-order-item" data-project-id="<?php echo esc_attr( $project->ID ); ?>">
+							<span class="dashicons dashicons-menu pwg-project-order-handle" aria-hidden="true"></span>
+							<span class="pwg-project-order-position" aria-hidden="true"></span>
+							<strong><?php echo esc_html( pwg_get_project_title( $project->ID ) ); ?></strong>
+							<span class="pwg-project-order-status">
+								<?php echo esc_html( get_post_status_object( $project->post_status )->label ?? $project->post_status ); ?>
+							</span>
+							<a href="<?php echo esc_url( get_edit_post_link( $project->ID ) ); ?>"><?php echo esc_html__( 'Modifica', 'my-folder-gallery' ); ?></a>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+
+				<?php submit_button( __( 'Salva ordine', 'my-folder-gallery' ) ); ?>
+			</form>
+		<?php else : ?>
+			<p><?php echo esc_html__( 'Non ci sono ancora progetti da ordinare.', 'my-folder-gallery' ); ?></p>
+		<?php endif; ?>
+	</div>
+	<?php
+}
+
+add_action( 'admin_post_pwg_save_project_order', 'pwg_save_project_order' );
+function pwg_save_project_order(): void {
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		wp_die( esc_html__( 'Non hai i permessi per eseguire questa operazione.', 'my-folder-gallery' ) );
+	}
+
+	check_admin_referer( 'pwg_save_project_order', 'pwg_project_order_nonce' );
+
+	$order       = isset( $_POST['pwg_project_order'] ) ? sanitize_text_field( wp_unslash( $_POST['pwg_project_order'] ) ) : '';
+	$project_ids = array_values( array_unique( array_filter( array_map( 'absint', explode( ',', $order ) ) ) ) );
+
+	foreach ( $project_ids as $position => $project_id ) {
+		if ( PWG_POST_TYPE !== get_post_type( $project_id ) || ! current_user_can( 'edit_post', $project_id ) ) {
+			continue;
+		}
+
+		wp_update_post(
+			array(
+				'ID'         => $project_id,
+				'menu_order' => $position,
+			)
+		);
+	}
+
+	$redirect_url = add_query_arg(
+		array(
+			'post_type'         => PWG_POST_TYPE,
+			'page'              => 'pwg-project-order',
+			'pwg-order-updated' => '1',
+		),
+		admin_url( 'edit.php' )
+	);
+
+	wp_safe_redirect( $redirect_url );
+	exit;
 }
 
 add_action( 'admin_init', 'pwg_register_settings' );
@@ -892,8 +995,11 @@ function pwg_render_shortcode( array $atts = array() ): string {
 			'post_type'      => PWG_POST_TYPE,
 			'post_status'    => 'publish',
 			'posts_per_page' => (int) $atts['limit'],
-			'orderby'        => 'date',
-			'order'          => 'DESC',
+			'orderby'        => array(
+				'menu_order' => 'ASC',
+				'date'       => 'DESC',
+				'ID'         => 'DESC',
+			),
 			'no_found_rows'  => true,
 		)
 	);
@@ -1059,6 +1165,7 @@ function pwg_enqueue_frontend_assets(): void {
 
 add_filter( 'manage_' . PWG_POST_TYPE . '_posts_columns', 'pwg_add_admin_columns' );
 function pwg_add_admin_columns( array $columns ): array {
+	$columns['pwg_order']  = __( 'Ordine', 'my-folder-gallery' );
 	$columns['pwg_folder'] = __( 'Cartella', 'my-folder-gallery' );
 	$columns['pwg_files']  = __( 'File', 'my-folder-gallery' );
 
@@ -1067,6 +1174,10 @@ function pwg_add_admin_columns( array $columns ): array {
 
 add_action( 'manage_' . PWG_POST_TYPE . '_posts_custom_column', 'pwg_render_admin_columns', 10, 2 );
 function pwg_render_admin_columns( string $column, int $post_id ): void {
+	if ( 'pwg_order' === $column ) {
+		echo esc_html( (string) ( (int) get_post_field( 'menu_order', $post_id ) + 1 ) );
+	}
+
 	if ( 'pwg_folder' === $column ) {
 		echo esc_html( (string) get_post_meta( $post_id, '_pwg_folder', true ) );
 	}
@@ -1074,4 +1185,20 @@ function pwg_render_admin_columns( string $column, int $post_id ): void {
 	if ( 'pwg_files' === $column ) {
 		echo esc_html( (string) count( pwg_get_project_files( $post_id ) ) );
 	}
+}
+
+add_action( 'pre_get_posts', 'pwg_order_admin_project_list' );
+function pwg_order_admin_project_list( WP_Query $query ): void {
+	if ( ! is_admin() || ! $query->is_main_query() || PWG_POST_TYPE !== $query->get( 'post_type' ) || $query->get( 'orderby' ) ) {
+		return;
+	}
+
+	$query->set(
+		'orderby',
+		array(
+			'menu_order' => 'ASC',
+			'date'       => 'DESC',
+			'ID'         => 'DESC',
+		)
+	);
 }

@@ -2,6 +2,41 @@
   max-width: 980px;
 }
 
+.pwg-project-order-list {
+  margin: 20px 0;
+  max-width: 760px;
+}
+
+.pwg-project-order-item {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 24px 32px minmax(180px, 1fr) auto auto;
+  margin: 0 0 8px;
+  padding: 12px 14px;
+}
+
+.pwg-project-order-handle {
+  color: #646970;
+  cursor: move;
+}
+
+.pwg-project-order-position {
+  color: #646970;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.pwg-project-order-status {
+  background: #f0f0f1;
+  border-radius: 12px;
+  color: #50575e;
+  font-size: 12px;
+  padding: 3px 9px;
+}
+
 .pwg-media-list {
   margin: 12px 0 0;
 }
@@ -97,6 +132,14 @@
 }
 
 @media (max-width: 782px) {
+  .pwg-project-order-item {
+    grid-template-columns: 24px 32px minmax(120px, 1fr) auto;
+  }
+
+  .pwg-project-order-status {
+    display: none;
+  }
+
   .pwg-media-item {
     grid-template-columns: 28px 72px 1fr;
   }
