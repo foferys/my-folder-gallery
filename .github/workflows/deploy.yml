@@ -1,0 +1,32 @@
+name: Deploy to Aruba via FTP
+
+on:
+  push:
+    branches:
+      - main   # cambia "main" se il tuo branch principale ha un altro nome
+
+jobs:
+  ftp-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: /www.asdsportime.it/wp-content/plugins/my-folder-gallery/
+          local-dir: ./
+          state-name: .ftp-deploy-sync-state-foldergallery.json
+          exclude: |
+            **/.git/**
+            **/.github/**
+            **/.DS_Store
+            **/node_modules/**
+          protocol: ftp
+          timeout: 120000
+          log-level: minimal
