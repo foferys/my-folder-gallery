@@ -63,6 +63,7 @@ Files are stored under the WordPress `uploads` directory, inside a configurable 
 - Dedicated project folders inside `wp-content/uploads`
 - Project cover selection
 - Manual media ordering with drag and drop
+- Manual project ordering with drag and drop from the WordPress backend
 - Selective deletion of uploaded files
 - Project description shown in the frontend modal
 - Frontend shortcode with customizable title
@@ -147,6 +148,12 @@ The base folder is created automatically inside the WordPress uploads directory.
 6. Choose a cover.
 7. Drag files to change their order.
 8. Publish or update the project.
+
+### Order projects
+
+Go to **Folder Gallery > Order Projects**, drag the projects into the desired
+order, and click **Save Order**. The same order is used by the frontend
+shortcode.
 
 ### File management
 

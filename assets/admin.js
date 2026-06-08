@@ -11,8 +11,20 @@
     $('#pwg_order').val(order.join(','));
   };
 
+  const updateProjectOrder = () => {
+    const order = [];
+
+    $('#pwg-project-order-list .pwg-project-order-item').each(function (index) {
+      order.push($(this).data('project-id'));
+      $(this).find('.pwg-project-order-position').text(index + 1);
+    });
+
+    $('#pwg_project_order').val(order.join(','));
+  };
+
   $(function () {
     const $list = $('#pwg-media-list');
+    const $projectOrderList = $('#pwg-project-order-list');
     const copyButton = document.querySelector('.pwg-copy-shortcode');
 
     if (copyButton) {
@@ -42,34 +54,42 @@
       });
     }
 
-    if (!$list.length) {
-      return;
+    if ($projectOrderList.length) {
+      $projectOrderList.sortable({
+        handle: '.pwg-project-order-handle',
+        axis: 'y',
+        update: updateProjectOrder
+      });
+
+      updateProjectOrder();
     }
 
-    const selectAllDelete = document.getElementById('pwg_select_all_delete');
-    const deleteCheckboxes = Array.from(document.querySelectorAll('input[name="pwg_delete_files[]"]'));
+    if ($list.length) {
+      const selectAllDelete = document.getElementById('pwg_select_all_delete');
+      const deleteCheckboxes = Array.from(document.querySelectorAll('input[name="pwg_delete_files[]"]'));
 
-    if (selectAllDelete && deleteCheckboxes.length) {
-      selectAllDelete.addEventListener('change', () => {
+      if (selectAllDelete && deleteCheckboxes.length) {
+        selectAllDelete.addEventListener('change', () => {
+          deleteCheckboxes.forEach((checkbox) => {
+            checkbox.checked = selectAllDelete.checked;
+          });
+        });
+
         deleteCheckboxes.forEach((checkbox) => {
-          checkbox.checked = selectAllDelete.checked;
+          checkbox.addEventListener('change', () => {
+            selectAllDelete.checked = deleteCheckboxes.every((item) => item.checked);
+            selectAllDelete.indeterminate = !selectAllDelete.checked && deleteCheckboxes.some((item) => item.checked);
+          });
         });
+      }
+
+      $list.sortable({
+        handle: '.pwg-media-handle',
+        axis: 'y',
+        update: updateOrder
       });
 
-      deleteCheckboxes.forEach((checkbox) => {
-        checkbox.addEventListener('change', () => {
-          selectAllDelete.checked = deleteCheckboxes.every((item) => item.checked);
-          selectAllDelete.indeterminate = !selectAllDelete.checked && deleteCheckboxes.some((item) => item.checked);
-        });
-      });
+      updateOrder();
     }
-
-    $list.sortable({
-      handle: '.pwg-media-handle',
-      axis: 'y',
-      update: updateOrder
-    });
-
-    updateOrder();
   });
 })(jQuery);
